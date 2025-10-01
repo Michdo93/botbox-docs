@@ -3,7 +3,8 @@ nav:
   - Home: index.md
   - Quick Start Guide: What_you_received.md
   - Create a Lab: create_a_lab.md
-  - Use the rosjects: using_rosjects.md
+  - Using the rosjects: using_rosjects.md
   - Control Students Progress: students_progress.md
+  - Batteries management: battery_management.md
   - About: about.md
 theme: readthedocs

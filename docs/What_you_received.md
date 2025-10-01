@@ -12,6 +12,8 @@ Here it is a list of the things you should have received:
 5. A set of 6 batteries (received on a separated package)
 6. Several EXTRAS
 
+![](images/botbox_all.JPG)
+
 Check that you received all the material
 
 # Setting the lab up
@@ -24,7 +26,7 @@ After unpacking all the elements, do the following
 
 You need to get the physical lab mounted. Check this video to learn how to do it (very simple process)
 
-</ iframe width="560" height="315" src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>   
+<iframe width="560" height="315" src="https://www.youtube.com/embed/pCXmkhq6qFs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>   
 
 ## II. Set the wifi for each robot
 
@@ -36,7 +38,7 @@ To set the wifi of the Fastbots:
 
 * Remove the SD from Fastbot-1. You can find it here:
 
-![](images/sd_card.JPG){width=50% height=50%}
+<img src="images/sd_card.JPG" width="400">
 
 <div class="warning" style='background-color:#E9D8FD; color: #69337A; border-left: solid #805AD5 4px; border-radius: 4px; padding:0.7em;'>
 <span>
