@@ -174,4 +174,4 @@ To stop the conveyor belt from moving just send another goal with oposite value
 
 In case the Botbox Lab is interferring with other robots and labs that you may have, you can set the robots in a different domain and prevent the interference.
 
-To change the ROS\_DOMAIN\_ID, you will need to change that in the  
+To change the ROS\_DOMAIN\_ID, you will need to change that in the docker configuration files of the robots. 
