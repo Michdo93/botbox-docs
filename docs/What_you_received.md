@@ -51,11 +51,37 @@ Do not mix the SD cards. Each SD card is specifically configured for a given rob
 </div>
 
 #### Steps for wifi connection:
-1. Insert the SD card in your computer
-2. Access the SD at the folder `/var/libxx`
-3. Open the file xxx
-4. Edit the parameters of the wifi according to your wifi
-5. Remove the SD from your computer and insert it back into the robot
+1. Insert the SD card in your computer, and look for writable device that appears in your PC
+
+![](images/system-boot.png)
+
+
+2. Access the SD at the folder `/writable/etc/netplan`
+3. Open the file `60-cloud-init-dhcp.yaml`. You must have permissions to modify it.
+4. Look for wifis and replace the `REPLACE_WITH_YOUR...` with your WiFi network (SSID) and password.
+
+
+```
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    renderer: networkd
+    version: 2
+    wifis:
+        wlan0:
+            access-points:
+                "REPLACE_WITH_YOUR_SSID":
+                    password: "REPLACE_WITH_YOUR_PASSWORD"
+            dhcp4: true
+            nameservers:
+                addresses:
+                - 8.8.8.8
+                - 1.1.1.1
+                - 180.76.76.76 # Baidu
+            optional: true 
+```
+
+5. Save the changes, remove the SD from your computer and insert it back into the robot
 
 <div class="warning" style='background-color:#E9D8FD; color: #69337A; border-left: solid #805AD5 4px; border-radius: 4px; padding:0.7em;'>
 <span>
@@ -73,9 +99,20 @@ Repeat the same process with all the robots, including the robot arm and the con
 
 The switch to switch on the Fastbots is located here
 
-XXXX
+![](images/switch_on.JPG)
 
 * Once switch on, wait until they completely boot up. Once they boot up, you can do an `ssh` to them and check that everything is working
+* But first you need to know their IP address
+
+#### Get FastBot IP address
+Now that the FastBot connected to your WiFi, you need to know its IP so you can access it.
+
+* For this, download the app Network Scanner on your phone, available in Android and iOS.
+* Turn on the Raspberry Pi and wait around 2 to 3 minutes for it to boot.
+* In the app, scan your WiFi network and look for a hostname with the name fastbot. Make sure that your phone is connected to the same wifi network as the Fastbot.
+* Write down the IP below it.
+
+
 * All Fastbots have the same `username` and `password`
 
 `username: fastbot` <br>
@@ -176,4 +213,37 @@ To stop the conveyor belt from moving just send another goal with oposite value
 
 In case the Botbox Lab is interferring with other robots and labs that you may have, you can set the robots in a different domain and prevent the interference.
 
-To change the ROS\_DOMAIN\_ID, you will need to change that in the docker configuration files of the robots. 
+To change the ROS\_DOMAIN\_ID, you will need to change that in the docker configuration files of the robots. For that, you need to access the SD card of the robots:
+
+* Remove the SD card from the robot and insert it into your computer
+* Go to the writeable device mounted
+
+![](images/system-boot.png)
+
+* Go to the file `~/git-repo/fastbot/docker/docker-compose.yaml` and edit it
+* Add a line below the line 
+	
+	`- ROBOT_NAME=fastbot_1`
+
+That line you need to add is:
+
+` - ROS_DOMAIN_ID=<YOUR DOMAIN ID>` 
+
+substituing the `<YOUR DOMAIN ID>` by the number of the domain you want your robots to work on.
+
+The file should look like this:
+
+```
+...
+environment:
+      - ROBOT_NAME=fastbot_1
+      - ROS_DOMAIN_ID=<YOUR DOMAIN ID> # <- Add this line with your domain ID
+      # Uncomment environment variables below if robot is registered with The Construct's Real Robot Service
+      #- RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      #- CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds_husarnet.xml
+    group_add:
+...
+    
+```
+ 
+ * Repeat the process with the other robots of the lab
