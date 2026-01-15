@@ -6,5 +6,6 @@ nav:
   - Using the rosjects: using_rosjects.md
   - Control Students Progress: students_progress.md
   - Batteries management: battery_management.md
+  - How to calibrate the grippers: calibrate_gripper.md
   - About: about.md
 theme: readthedocs

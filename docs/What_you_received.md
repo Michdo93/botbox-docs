@@ -1,22 +1,28 @@
 # Quick Start Guide
 
+## How to unpack the Warehouse Lab and have it working in under 5 minutes
+
 Here it is a list of the things you should have received:
 
-1. A strong plastic suitcase with three Fastbot PRO wheeled robots inside
-3. Six white cubes with QR codes
+1. A strong plastic suitcase with three Fastbot PRO wheeled robots inside ready to switch on
+
+![](images/botbox_box.JPG)
+
+3. Six cubes with QR codes
 5. A floor layout
 6. Thirty panels with 50 connectors
 7. A white robot arm with a Raspberry Pi controller and a platform (only in `ULTIMATE` version)
 3. A conveyor belt with a Raspberry Pi controller (only in `ULTIMATE` version)
 4. Two additional floor layouts (only in `ULTIMATE` version)
-5. A set of 6 batteries (received on a separated package)
-6. Several EXTRAS
+5. A set of 6 batteries (received on a separated package) and 3 chargers
+6. A router (only from `2.0 version` and above)
+7. Several EXTRAS
 
 ![](images/botbox_all.JPG)
 
 Check that you received all the material
 
-# Setting the lab up
+# Setting the lab up 
 
 All the robots are ready to work with ROS2 from minute one. But first, **you need to connect them to your wifi**
 
@@ -26,11 +32,45 @@ After unpacking all the elements, do the following
 
 You need to get the physical lab mounted. Check this video to learn how to do it (very simple process)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/pCXmkhq6qFs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>   
+<iframe width="560" height="315" src="https://www.youtube.com/embed/pCXmkhq6qFs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
 
-## II. Set the wifi for each robot
+### If you have `version 2.0` and above (the one with router)  
 
-### Setting the wifi for the wheeled robots
+Unpack the included router, power it and switch it on.
+![](images/botbox_router.JPG)
+
+The router will generate two wifi networks:
+
+* `Botbox_Warehouse_Lab`
+* `Botbox_Warehouse_Lab_5GEXT`
+
+-> Both networks are open and require no password.
+
+-> The robots will automatically connect to the `Botbox_Warehouse_Lab_5GEXT` network once switched on
+
+At this point in time you should have the following configuration:
+
+![](images/repeater_mode_half.png)
+
+So the robots are not connected to the Internet.
+
+If you need the robots to have Internet access, then you need to configure the router included in the following way
+
+![](images/repeater_mode.png)
+
+For that, you need to access the router config panel using a web browser connected to the wifi:
+
+* Open the browser and go to the address `https://192.168.8.1`
+* Log into the panel with the password `BotboxWarehouseLab0`
+* Visit the xxx panel
+* Include the data of the wifi that provides the access to the Internet
+
+
+### EXTRA Steps: only for `version 1.0` (no router version)
+
+### Set the wifi for each robot
+
+#### Setting the wifi for the wheeled robots
 
 The wheeled robots are called Fastbots.
 
@@ -38,7 +78,7 @@ To set the wifi of the Fastbots:
 
 * Remove the SD from Fastbot-1. You can find it here:
 
-<img src="images/sd_card.JPG" width="400">
+![](images/sd_card.JPG)
 
 <div class="warning" style='background-color:#E9D8FD; color: #69337A; border-left: solid #805AD5 4px; border-radius: 4px; padding:0.7em;'>
 <span>
@@ -50,7 +90,7 @@ Do not mix the SD cards. Each SD card is specifically configured for a given rob
 </span>
 </div>
 
-#### Steps for wifi connection:
+##### Steps for wifi connection:
 1. Insert the SD card in your computer, and look for writable device that appears in your PC
 
 ![](images/system-boot.png)
@@ -101,15 +141,16 @@ The switch to switch on the Fastbots is located here
 
 ![](images/switch_on.JPG)
 
-* Once switch on, wait until they completely boot up. Once they boot up, you can do an `ssh` to them and check that everything is working
-* But first you need to know their IP address
+* Once switch on, the robots should automatically connect to the wifi.
+* Wait until they completely boot up. Once they boot up, you can do an `ssh` to them and check that everything is working
+* But first you need to know the robots' IP address
 
-#### Get FastBot IP address
-Now that the FastBot connected to your WiFi, you need to know its IP so you can access it.
+#### Get FastBots IP address
+Now that the FastBots are connected to the WiFi, you need to know their IPs so you can access it.
 
-* For this, download the app Network Scanner on your phone, available in Android and iOS.
-* Turn on the Raspberry Pi and wait around 2 to 3 minutes for it to boot.
-* In the app, scan your WiFi network and look for a hostname with the name fastbot. Make sure that your phone is connected to the same wifi network as the Fastbot.
+* For this, download the app [Network Scanner](https://apps.apple.com/us/app/inet-network-scanner/id340793353) on your phone, available in Android and iOS.
+* Connect your phone to the same wifi the Fastbots are connected.
+* Use the Networks Scanner in the phone app to scan the WiFi network and look for a hostname with the name fastbot.
 * Write down the IP below it.
 
 
@@ -118,7 +159,7 @@ Now that the FastBot connected to your WiFi, you need to know its IP so you can 
 `username: fastbot` <br>
 `password: theconstruct`
 
-> ssh  fastbot@\<your\_robot\_IP\>
+> ssh  fastbot@\<the\_robot\_IP\>
 
 * Then check that all the topics are there
 
@@ -130,7 +171,7 @@ Now that the FastBot connected to your WiFi, you need to know its IP so you can 
 
 
 
-### 2. Switching the arm robot on
+### 2. Switching the arm robot on (only for `ULTIMATE` version)
 
 The robot arm has two elements that need to be switched on:
 
