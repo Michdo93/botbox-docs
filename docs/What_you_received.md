@@ -34,7 +34,7 @@ You need to get the physical lab mounted. Check this video to learn how to do it
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/pCXmkhq6qFs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
 
-### If you have `version 2.0` and above (the one with router)  
+### Only if you have `version 2.0` and above (the one that includes the router)  
 
 Unpack the included router, power it and switch it on.
 ![](images/botbox_router.JPG)
@@ -48,23 +48,53 @@ The router will generate two wifi networks:
 
 -> The robots will automatically connect to the `Botbox_Warehouse_Lab_5GEXT` network once switched on
 
-At this point in time you should have the following configuration:
+At this point, the router and robots work in the following configuration (ACCESS POINT MODE):
 
-![](images/repeater_mode_half.png)
+![](images/access_point_mode.png)
 
-So the robots are not connected to the Internet.
+So the robots have no access to the Internet, unless you connect the Ethernet cable included in the box to another router that has Internet.
 
-If you need the robots to have Internet access, then you need to configure the router included in the following way
+Very likely, you will not have the possibility of connecting by cable to another router (most centers do not allow that).
 
-![](images/repeater_mode.png)
+So, if you need the robots to have Internet access, then you need to configure the router included in Range Extender Mode:
+
+![](images/range_extender_mode.png)
 
 For that, you need to access the router config panel using a web browser connected to the wifi:
 
-* Open the browser and go to the address `https://192.168.8.1`
-* Log into the panel with the password `BotboxWarehouseLab0`
-* Visit the xxx panel
-* Include the data of the wifi that provides the access to the Internet
+* Connect your computer to the `Botbox_Warehouse_Lab_5GEXT` wifi
+* Open a browser and go to the router management panel visiting the address `https://192.168.8.1`
+* Log into the router management panel with the password `BotboxWarehouseLab0`
 
+Once inside the panel, take the following steps:
+
+1. Go to the `System` option on the top
+2. Select the `Range Extender Mode`
+
+![](images/range_extender_mode.png)
+
+3. Select the 2.4Ghz wifi you want to connect to (the one in your lab that provides Internet access), and configure appropriately (passwords and so on)
+
+![](images/2.png)
+
+4. Now select the 5Ghz wifi you want to connect to.
+
+![](images/3.png)
+
+5. Now configure the Botbox Warehouse Lab wifi with the following configuration. Please copy the exact data of the picture to avoid having to configure the Fastbot robots again
+
+![](images/4.png)
+
+6. Confirm the settings are correct
+
+![](images/5.png)
+
+7. Finished!
+
+![](images/6.png)
+
+
+At this moment, your robots must be connected to the wifi and have also access to the Internet
 
 ### EXTRA Steps: only for `version 1.0` (no router version)
 
